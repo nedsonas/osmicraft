@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="lt">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Coming Soon</title>
+<title>OsmiCraft – Jau Greitai</title>
 
 <style>
 * {
@@ -68,7 +68,7 @@ h1 {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.85);
+    background: rgba(10, 7, 22, 0.30);
     backdrop-filter: blur(8px);
     z-index: 1000;
     align-items: center;
@@ -82,8 +82,12 @@ h1 {
 
 /* Popup box */
 .modal-content {
-    background: #4A3870;
-    border: 1px solid #6C50A2;
+    background: rgba(20, 14, 35, 0.45);
+    backdrop-filter: blur(12px);
+    border: 2px solid rgba(160, 125, 220, 0.55);
+    box-shadow: inset 0 0 35px rgba(130, 85, 200, 0.12);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(180, 150, 230, 0.45) transparent;
     border-radius: 15px;
     width: 900px;
     max-width: 100%;
@@ -187,17 +191,63 @@ h1 {
         padding: 25px 15px;
     }
 }
+/* Background and snow */
+body { isolation: isolate; }
+body::before {
+    content: "";
+    position: fixed;
+    inset: -10px;
+    background: linear-gradient(rgba(23,17,37,.45), rgba(23,17,37,.55)), url("background.png") center / cover no-repeat;
+    filter: blur(4px);
+    z-index: -2;
+    pointer-events: none;
+}
+#snow-container {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+.snowflake {
+    position: absolute;
+    top: -10px;
+    background: white;
+    border-radius: 50%;
+    animation: snowfall linear infinite;
+}
+@keyframes snowfall {
+    from { transform: translate(0, 0); }
+    to { transform: translate(80px, calc(100vh + 20px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+    #snow-container { display: none; }
+}
+
+/* Landing page styling based on the reference */
+.container { width: 100%; padding: 24px; transform: translateY(-2vh); }
+.logo { display: block; width: min(900px, 85vw); max-width: 100%; margin: 0 auto 26px; filter: drop-shadow(0 3px 7px rgba(0,0,0,.9)); }
+h1, .tagline { font-size: 16px; font-weight: 700; letter-spacing: 3px; text-transform: none; text-shadow: 0 2px 6px #000; }
+h1 { margin-bottom: 46px; }
+.tagline { margin-bottom: 36px; }
+.photos-btn { border: 2px solid white; border-radius: 999px; width: 270px; max-width: 100%; min-height: 72px; padding: 18px 24px; font-size: 19px; font-weight: 700; letter-spacing: 0; background: rgba(15,10,30,.18); box-shadow: 0 4px 12px rgba(0,0,0,.25); text-shadow: 0 2px 5px #000; }
+.photos-btn:hover { text-shadow: none; }
+body::before { background: linear-gradient(rgba(18,12,35,.30),rgba(12,9,28,.45)), url("background.png") center / cover no-repeat; filter: blur(4px); }
+.snowflake { box-shadow: 0 0 4px rgba(255,255,255,.55); }
+@media (max-width: 650px) { .logo { width: 90vw; } h1, .tagline { font-size: 13px; letter-spacing: 2px; } h1 { margin-bottom: 30px; } .tagline { margin-bottom: 26px; } .photos-btn { width: 220px; min-height: 58px; font-size: 16px; } }
 </style>
 </head>
 
 <body>
+<div id="snow-container" aria-hidden="true"></div>
 
 <div class="container">
 
     <!-- CHANGE THIS TO YOUR PNG -->
     <img src="images/logo.png" alt="Logo" class="logo">
 
-    <h1>Coming Soon</h1>
+    <h1>Jau Greitai</h1>
+    <p class="tagline">Minecraft • Survival • RPG</p>
 
     <button class="photos-btn" onclick="openPhotos()">
         NUOTRAUKOS
@@ -238,6 +288,7 @@ h1 {
             <img src="images/photo18.png" alt="Photo 6" onclick="viewPhoto(this)">
             <img src="images/photo19.png" alt="Photo 6" onclick="viewPhoto(this)">
             <img src="images/photo20.png" alt="Photo 6" onclick="viewPhoto(this)">
+            <img src="images/photo21.png" alt="Photo 6" onclick="viewPhoto(this)">
 
 
 
@@ -285,6 +336,19 @@ document.addEventListener("keydown", function(e) {
         closePhotos();
     }
 });
+const snow = document.getElementById("snow-container");
+for (let i = 0; i < 85; i++) {
+    const flake = document.createElement("span");
+    flake.className = "snowflake";
+    const size = 1 + Math.random() * 6;
+    const duration = 10 + Math.random() * 15;
+    flake.style.width = flake.style.height = size + "px";
+    flake.style.left = Math.random() * 100 + "%";
+    flake.style.opacity = 0.2 + Math.random() * 0.55;
+    flake.style.animationDuration = duration + "s";
+    flake.style.animationDelay = -Math.random() * duration + "s";
+    snow.appendChild(flake);
+}
 </script>
 
 </body>
