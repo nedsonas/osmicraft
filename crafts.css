@@ -1,0 +1,268 @@
+/* Custom crafts popup — independent of the weapons carousel. */
+body.craft-modal-open {
+    overflow: hidden;
+}
+
+#craft-dialog {
+    box-sizing: border-box;
+    width: min(1050px, 94vw);
+    max-height: 92dvh;
+    margin: auto;
+    padding: 28px;
+    color: #eee8f5;
+    background: rgba(22, 14, 36, .80);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(140, 90, 200, .5);
+    border-radius: 20px;
+    overflow: auto;
+    box-shadow: 0 20px 80px #0006;
+}
+
+#craft-dialog::backdrop {
+    background: #0007;
+    backdrop-filter: blur(8px);
+}
+
+#craft-dialog * {
+    box-sizing: border-box;
+}
+
+.craft-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #ffffff19;
+}
+
+.craft-header h2 {
+    margin: 4px 0;
+    font-size: 30px;
+}
+
+.craft-header p,
+.craft-description {
+    color: #c6b8d5;
+    margin: 6px 0;
+}
+
+#craft-dialog button,
+#craft-category {
+    color: inherit;
+    font: inherit;
+    background: #ffffff08;
+    border: 1px solid #ffffff20;
+    border-radius: 8px;
+    padding: 10px;
+    cursor: pointer;
+}
+
+#craft-dialog button:hover,
+#craft-dialog button[aria-pressed=true] {
+    background: #a879d526;
+    border-color: #a879d5;
+}
+
+#close-crafts {
+    min-width: 42px;
+    font-size: 22px !important;
+}
+
+.craft-layout {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 22px;
+    margin-top: 22px;
+}
+
+.craft-layout aside {
+    min-width: 0;
+}
+
+.craft-layout label,
+.craft-label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #bca5d2;
+    margin-bottom: 10px;
+}
+
+#craft-category {
+    width: 100%;
+    margin-bottom: 14px;
+    background: #241a32;
+}
+
+#craft-list {
+    display: grid;
+    gap: 8px;
+}
+
+#craft-dialog .craft-recipe {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    width: 100%;
+}
+
+.craft-recipe .craft-picture {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+}
+
+#craft-detail {
+    min-width: 0;
+    background: #ffffff05;
+    border: 1px solid #ffffff20;
+    border-radius: 14px;
+    padding: 22px;
+}
+
+#craft-detail h3 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.craft-example {
+    font-size: 12px;
+    color: #e4c28b;
+}
+
+.craft-materials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+}
+
+.craft-materials button {
+    font-size: 12px !important;
+}
+
+.craft-board {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(10px, 3vw, 30px);
+    padding: 24px 0;
+}
+
+.craft-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    width: min(240px, 65%);
+}
+
+.craft-slot {
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    background: #0d0916aa;
+    border: 1px solid #75618b;
+    border-radius: 7px;
+    min-width: 0;
+}
+
+.craft-picture {
+    display: grid;
+    place-items: center;
+    width: 85%;
+    height: 85%;
+    min-width: 0;
+}
+
+.craft-picture img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.craft-picture [hidden] {
+    display: none !important;
+}
+
+.craft-fallback {
+    font-size: 10px;
+    text-align: center;
+    overflow-wrap: anywhere;
+    color: #bca5d2;
+}
+
+.craft-arrow {
+    font-size: 32px;
+    color: #c7a2eb;
+}
+
+.craft-result {
+    width: min(100px, 25%);
+    border-color: #c49bea;
+    box-shadow: 0 0 20px #ac7be32b;
+}
+
+.craft-ingredients {
+    display: grid;
+    gap: 6px;
+}
+
+.craft-ingredient {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: #ffffff06;
+    border-radius: 7px;
+}
+
+.craft-ingredient .craft-picture {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+}
+
+.craft-ingredient strong {
+    margin-left: auto;
+}
+
+@media(max-width:650px) {
+    #craft-dialog {
+        padding: 15px;
+    }
+
+    .craft-layout {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    #craft-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #craft-detail {
+        padding: 14px;
+    }
+
+    .craft-header h2 {
+        font-size: 24px;
+    }
+}
+
+/* Keep the popup header independent of the website navigation. */
+#craft-dialog .craft-header {
+    background: transparent !important;
+    box-shadow: none !important;
+    position: static;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .10);
+}
+
+/* Clean text-only recipe navigation. */
+#craft-dialog .craft-recipe {
+    min-height: 48px;
+    padding: 12px 16px;
+}

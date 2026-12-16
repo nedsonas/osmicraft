@@ -1,0 +1,40 @@
+.clean-page .guide-card { cursor:pointer; font:inherit; }
+.guide-more { display:block; margin-top:auto; padding-top:14px; color:var(--card-accent,#c59aff); font-size:12px; font-weight:bold; }
+.events-page .guide-more { margin-left:auto; margin-top:0; padding-top:0; white-space:nowrap; }
+#guide-dialog { position:fixed; inset:0; margin:auto; width:min(850px,94vw); max-height:88dvh; padding:0; overflow:hidden; background:rgba(25,16,40,.86); color:#f5efff; border:1px solid #b495da55; border-radius:20px; box-shadow:0 24px 90px #0009; }
+#guide-dialog[open] { display:grid; grid-template-rows:auto minmax(0,1fr); }
+#guide-dialog::backdrop { background:#08050dbb; backdrop-filter:blur(9px); }
+.guide-header { display:flex; justify-content:space-between; gap:16px; padding:24px; border-bottom:1px solid #b495da30; }
+.guide-header h2 { margin:6px 0; font-size:30px; }
+.guide-header p { margin:0; }
+.guide-header button { align-self:flex-start; font-size:25px; padding:2px 13px; margin:0; background:#ffffff12; }
+.guide-content { overflow-y:auto; min-height:0; padding:24px; }
+.guide-content section { background:#b495da10; border:1px solid #b495da30; border-radius:12px; padding:18px; margin-bottom:12px; }
+.guide-content h3 { color:#d5afff; }
+.guide-content ul { margin:0; padding-left:20px; color:#ded1ef; }
+.guide-content li { margin:6px 0; }
+.guide-content a { color:#d5afff; text-decoration:underline; }
+@media(max-width:600px) { .events-page .guide-more { white-space:normal; } .guide-header,.guide-content { padding:16px; } }
+
+/* Character level unlock grid */
+#guide-dialog .level-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; }
+#guide-dialog .level-tile { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; min-width:0; min-height:100px; margin:0; padding:8px 4px; border:1px solid #604775; border-radius:9px; background:#30233f; color:#f5efff; font:inherit; font-size:12px; line-height:1.2; text-align:center; overflow-wrap:anywhere; cursor:pointer; }
+#guide-dialog .level-tile:hover, #guide-dialog .level-tile:focus-visible, #guide-dialog .level-tile[aria-pressed="true"] { background:#46315c; border-color:#d5afff; outline:1px solid #d5afff; }
+#guide-dialog .level-number { color:#d5afff; font-size:11px; font-weight:bold; }
+#guide-dialog .level-icon { display:grid; place-items:center; width:32px; height:32px; font-size:25px; }
+#guide-dialog .level-icon img { width:32px; height:32px; object-fit:contain; image-rendering:pixelated; }
+#guide-dialog .level-max { border-color:#d5a74e; }
+#guide-dialog .level-max .level-number { color:#ffd36a; }
+#guide-dialog .level-detail { margin:12px 0 0; min-height:2.6em; color:#ded1ef; font-size:13px; }
+@media(max-width:480px) { #guide-dialog .level-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+
+/* Modifier catalogue: independent enchantment cards */
+#guide-dialog .modifier-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+#guide-dialog .modifier-tile { display:flex; flex-direction:column; gap:12px; padding:16px; min-width:0; min-height:90px; overflow-wrap:anywhere; background:linear-gradient(145deg,#39274e,#251a36); border:1px solid #79539d; border-radius:12px; box-shadow:inset 0 1px 0 #ffffff0d; transition:border-color .18s,box-shadow .18s; }
+#guide-dialog .modifier-tile:hover { border-color:#c59aff; box-shadow:0 0 14px #a76aff33; }
+#guide-dialog .modifier-card-top { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+#guide-dialog .modifier-name { color:#e4caff; font-size:15px; }
+#guide-dialog .modifier-price { color:#ffd36a; font-size:13px; white-space:nowrap; font-weight:600; }
+#guide-dialog .modifier-tile p { margin:0; padding-top:10px; border-top:1px solid #b495da30; font-size:13px; line-height:1.5; color:#ded1ef; text-align:left; }
+#guide-dialog .modifier-tile p:empty { display:none; }
+@media(max-width:480px) { #guide-dialog .modifier-grid { grid-template-columns:1fr; } }

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="lt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Daiktai | OsmiCraft</title>
+    <link rel="icon" type="image/png" href="images/web-logo.png">
+    <link rel="stylesheet" href="style.css">
+    <script src="snow.js" defer></script>
+    <script src="weapons.js" defer></script>
+    <script src="armor.js" defer></script>
+    <link rel="stylesheet" href="crafts.css">
+    <script src="crafts.js" defer></script>
+    <link rel="stylesheet" href="visuals.css?v=4">
+    <script src="visuals.js?v=3" defer></script>
+<script src="info.js" defer></script>
+<link rel="stylesheet" href="info.css">
+    <link rel="stylesheet" href="homepage.css?v=9">
+</head>
+
+<body class="clean-page items-page oc-site oc-subpage">
+    <header class="site-header oc-classic-header">
+        <nav class="oc-classic-nav" aria-label="Pagrindinė navigacija">
+            <div class="oc-classic-links">
+                <div class="oc-classic-side oc-classic-left">
+                <a href="world.html">Pasaulis</a>
+                <a href="economy.html">Ekonomija</a>
+                <a href="items.html" class="active" aria-current="page">Daiktai</a>
+                </div>
+                <a class="oc-classic-home" href="index.html" aria-label="Pradžia">
+                    <img src="images/small-logo.png" alt="" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+                    <span hidden>OC</span>
+                </a>
+                <div class="oc-classic-side oc-classic-right">
+                <a href="events.html">Eventai</a>
+                <a href="features.html">Funkcijos</a>
+                <a href="leaderboards.html">Lyderių lentelė</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <section class="banner">
+            <div class="eyebrow">OsmiCraft / Daiktai</div>
+            <h1>Daiktai ir progresija</h1>
+            <p>Atrask unikalią įrangą ir ją tobulink.</p>
+        </section>
+        
+        <div class="grid">
+            <!-- Edit this card or add an image here -->
+            <button type="button" class="card item-category-link" id="open-weapons" aria-haspopup="dialog">
+                <div class="symbol" aria-hidden="true"><img src="images/webimg/diamond_scythe.png" alt="" loading="lazy"></div>
+                <h3>Įrankiai</h3>
+                <p>Visų įrankių statistikos.</p><span class="card-action">Plačiau <span aria-hidden="true">→</span></span>
+            </button>
+            <!-- Edit this card or add an image here -->
+            <button type="button" class="card item-category-link" id="open-armor" aria-haspopup="dialog">
+                <div class="symbol" aria-hidden="true"><img src="images/webimg/diamond_chestplate.png" alt="" loading="lazy"></div>
+                <h3>Šarvai</h3>
+                <p>Tobulink šarvus žaisdamas.</p>
+            <span class="guide-more">Plačiau →</span></button>
+            <button type="button" class="card item-category-link" id="open-crafts" aria-haspopup="dialog">
+                <div class="symbol" aria-hidden="true"><img src="images/webimg/crafting_table.png" alt="" loading="lazy"></div>
+                <h3>Receptai</h3>
+                <p>Atrask unikalius gamybos receptus.</p><span class="card-action">Atidaryti <span aria-hidden="true">→</span></span>
+            </button>
+        </div>
+    </main>
+    
+<dialog id="weapon-dialog" aria-labelledby="weapon-title">
+    <div class="weapon-modal-header">
+        <div><div class="eyebrow">OsmiCraft / Item Collection</div><h2 id="weapon-title">Įrankiai</h2></div>
+        <button type="button" id="close-weapons" aria-label="Close">×</button>
+    </div>
+    <section class="weapon-showcase" aria-label="Weapon carousel">
+        <div class="weapon-stage" tabindex="0" aria-label="Rotate the carousel using the arrow keys"><div class="weapon-ring"></div></div>
+        <div class="weapon-controls"><button id="weapon-prev" aria-label="Previous weapon">❮</button><span id="weapon-count"></span><button id="weapon-next" aria-label="Next weapon">❯</button></div>
+        <div class="weapon-dots"></div>
+        <p class="weapon-hint">Drag to rotate · Select a quality tier and material (if applicable)</p>
+    </section>
+</dialog>
+<dialog id="armor-dialog" aria-labelledby="armor-title">
+    <div class="weapon-modal-header">
+        <div><div class="eyebrow">OsmiCraft / Item Collection</div><h2 id="armor-title">Armor</h2><p>Explore materials, quality tiers and item stats.</p></div>
+        <button type="button" id="close-armor" aria-label="Close">×</button>
+    </div>
+    <section class="weapon-showcase" aria-label="Armor carousel">
+        <div class="weapon-stage" tabindex="0" aria-label="Rotate the carousel using the arrow keys"><div class="weapon-ring"></div></div>
+        <div class="weapon-controls"><button id="armor-prev" aria-label="Previous armor piece">❮</button><span id="armor-count"></span><button id="armor-next" aria-label="Next armor piece">❯</button></div>
+        <div class="weapon-dots"></div>
+        <p class="weapon-hint">Drag to rotate · Select a quality tier and material (if applicable)</p>
+    </section>
+</dialog>
+<dialog id="craft-dialog" aria-labelledby="craft-title">
+    <header class="craft-header"><div><div class="eyebrow">OsmiCraft / Daiktų kolekcija</div><h2 id="craft-title">Unikalūs receptai</h2></div><button id="close-crafts" type="button" aria-label="Uždaryti">×</button></header>
+    <div class="craft-layout">
+        <aside><label for="craft-category">KATEGORIJA</label><select id="craft-category"></select><div id="craft-list"></div></aside>
+        <section id="craft-detail" aria-live="polite"></section>
+    </div>
+</dialog>
+</body>
+
+</html>

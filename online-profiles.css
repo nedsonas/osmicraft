@@ -1,0 +1,44 @@
+/* Clickable online-player rows. */
+#ss-players li:has(> .ss-player-button) { padding: 0; }
+#ss-players .ss-player-button {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; width: 100%; min-width: 0; padding: 10px 12px; margin: 0;
+    border: 1px solid transparent; border-radius: 8px; background: transparent;
+    color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+#ss-players .ss-player-button:hover,
+#ss-players .ss-player-button:focus-visible {
+    background: #49345f; border-color: #a66ee0;
+}
+#ss-players .ss-identity { min-width: 0; overflow-wrap: anywhere; }
+#ss-players .ss-head, #ss-players .ss-level { flex-shrink: 0; }
+
+/* Home-page profile uses the same elements as the leaderboard profile. */
+.home-page #lb-profile {
+    box-sizing: border-box; position: fixed; inset: 0; margin: auto;
+    width: min(520px, 92vw); max-height: 85dvh; overflow: auto;
+    padding: 24px; color: #f5efff; background: #211830;
+    border: 1px solid #8055b0; border-radius: 14px;
+    box-shadow: 0 0 35px #8c3cff33; text-align: left;
+}
+.home-page #lb-profile::backdrop { background: #08050dc9; backdrop-filter: blur(8px); }
+.home-page #lb-profile .profile-header {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.home-page #profile-close {
+    display: grid; place-items: center; width: 36px; height: 36px; padding: 0;
+    border: 1px solid #8055b0; border-radius: 8px;
+    background: #30233f; color: #f5efff; font: 24px/1 Arial, sans-serif; cursor: pointer;
+}
+.home-page #profile-close:hover { background: #49345f; }
+.home-page #lb-profile .profile-identity {
+    display: flex; align-items: center; gap: 20px; margin: 16px 0; min-width: 0;
+}
+.home-page #profile-skin { width: 90px; height: 150px; object-fit: contain; image-rendering: pixelated; }
+.home-page #profile-name { margin: 0 0 8px; overflow-wrap: anywhere; }
+.home-page #profile-rank, .home-page #profile-presence { margin: 4px 0; color: #c5a1ef; }
+.home-page #profile-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.home-page #profile-stats > div { background: #30233f; border: 1px solid #49345f; border-radius: 8px; padding: 12px; min-width: 0; }
+.home-page #profile-stats span { display: block; color: #c5a1ef; font-size: 13px; margin-bottom: 5px; }
+.home-page #profile-stats strong { display: block; overflow-wrap: anywhere; }
+.home-page #profile-note { color: #b7a6ce; font-size: 13px; margin: 14px 0 0; }
