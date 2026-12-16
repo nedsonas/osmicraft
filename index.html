@@ -4,22 +4,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>OsmiCraft</title>
-    <link rel="icon" type="image/png" href="/images/web-logo.png?v=4">
-    <link rel="stylesheet" href="style.css?v=modal2">
-    <script src="snow.js" defer></script>
-    <script src="player-profile.js?v=1" defer></script>
-    <script src="serverstatus.js?v=4" defer></script>
+    <title>Pradžia | OsmiCraft</title>
+    <link rel="icon" type="image/png" href="/images/web-logo.png?v=routes1">
+    <link rel="stylesheet" href="/style.css?v=modal2">
+    <script src="/snow.js" defer></script>
+    <script src="/player-profile.js?v=1" defer></script>
+    <script src="/serverstatus.js?v=4" defer></script>
 
 
 
-    <link rel="stylesheet" href="visuals.css?v=5">
-    <link rel="stylesheet" href="online-profiles.css?v=1">
-    <script src="visuals.js?v=3" defer></script>
-    <script src="updates.js" defer></script>
-    <link rel="stylesheet" href="rules.css">
-    <script src="rules.js" defer></script>
-    <link rel="stylesheet" href="homepage.css?v=9">
+    <link rel="stylesheet" href="/visuals.css?v=5">
+    <link rel="stylesheet" href="/online-profiles.css?v=1">
+    <script src="/visuals.js?v=routes1" defer></script>
+    <script src="/updates.js" defer></script>
+    <link rel="stylesheet" href="/rules.css">
+    <script src="/rules.js" defer></script>
+    <link rel="stylesheet" href="/homepage.css?v=9">
 </head>
 
 <body class="home-page oc-home oc-site">
@@ -28,18 +28,18 @@
         <nav class="oc-classic-nav" aria-label="Pagrindinė navigacija">
             <div class="oc-classic-links">
                 <div class="oc-classic-side oc-classic-left">
-                <a href="world.html">Pasaulis</a>
-                <a href="economy.html">Ekonomija</a>
-                <a href="items.html">Daiktai</a>
+                <a href="/world/">Pasaulis</a>
+                <a href="/economy/">Ekonomija</a>
+                <a href="/items/">Daiktai</a>
                 </div>
-                <a class="oc-classic-home" href="index.html" aria-label="Pradžia" aria-current="page">
-                    <img src="images/small-logo.png" alt="" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+                <a class="oc-classic-home" href="/" aria-label="Pradžia" aria-current="page">
+                    <img src="/images/small-logo.png" alt="" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
                     <span hidden>OC</span>
                 </a>
                 <div class="oc-classic-side oc-classic-right">
-                <a href="events.html">Eventai</a>
-                <a href="features.html">Funkcijos</a>
-                <a href="leaderboards.html">Lyderių lentelė</a>
+                <a href="/events/">Eventai</a>
+                <a href="/features/">Funkcijos</a>
+                <a href="/leaderboards/">Lyderių lentelė</a>
                 </div>
             </div>
         </nav>
@@ -48,7 +48,7 @@
     <main class="home-main oc-main">
         <section class="home-hero oc-hero" aria-label="OsmiCraft">
             <div class="oc-launch"><span></span> Jau greitai</div>
-            <h1 class="oc-logo-heading"><img class="home-logo" src="images/logo.png" alt="OsmiCraft"></h1>
+            <h1 class="oc-logo-heading"><img class="home-logo" src="/images/logo.png" alt="OsmiCraft"></h1>
             <p class="oc-subtitle">Minecraft <span>•</span> Survival <span>•</span> RPG</p>
             <div class="oc-hero-actions">
                 <a class="oc-action oc-action-primary" href="https://discord.gg/G4afcYqK3A" target="_blank" rel="noopener noreferrer">Prisijunk prie Discord <span aria-hidden="true">↗</span></a>
@@ -65,17 +65,17 @@
 
         <section class="oc-discover" aria-label="Atrask serverį">
             <button type="button" class="oc-discover-card photos-trigger" onclick="document.getElementById('photoGallery').showModal()" aria-haspopup="dialog" aria-controls="photoGallery">
-                <img class="oc-card-image" src="images/photo1.png" alt="">
+                <img class="oc-card-image" src="/images/photo1.png" alt="">
                 <span class="oc-card-content"><span class="oc-card-title">Nuotraukos</span><span class="oc-card-description">Pažvelk į serverio pasaulį</span></span>
                 <span class="oc-card-arrow" aria-hidden="true">↗</span>
             </button>
             <button type="button" class="oc-discover-card photos-trigger" id="updates-open" aria-haspopup="dialog" aria-controls="updates-dialog">
-                <img class="oc-card-image" src="images/photo8.png" alt="">
+                <img class="oc-card-image" src="/images/photo8.png" alt="">
                 <span class="oc-card-content"><span class="oc-card-title">Atnaujinimai</span><span class="oc-card-description">Naujausi serverio pakeitimai</span></span>
                 <span class="oc-card-arrow" aria-hidden="true">↗</span>
             </button>
             <button type="button" class="oc-discover-card" id="rules-open" aria-haspopup="dialog" aria-controls="rules-dialog">
-                <img class="oc-card-image" src="images/photo14.png" alt="">
+                <img class="oc-card-image" src="/images/photo14.png" alt="">
                 <span class="oc-card-content"><span class="oc-card-title">Taisyklės</span><span class="oc-card-description">Susipažink su serverio taisyklėmis</span></span>
                 <span class="oc-card-arrow" aria-hidden="true">↗</span>
             </button>
@@ -83,38 +83,38 @@
 
 <dialog id="photoGallery" class="photo-dialog" aria-labelledby="galleryTitle" onclick="if(event.target===this)this.close()">
 <div class="gallery-header"><h2 id="galleryTitle">Nuotraukos</h2><button type="button" class="gallery-close" aria-label="Uždaryti" onclick="this.closest('dialog').close()">×</button></div>
-<div class="gallery"><button type="button" onclick="viewPhoto(this)"><img src="images/photo1.png"
+<div class="gallery"><button type="button" onclick="viewPhoto(this)"><img src="/images/photo1.png"
                     alt="Server screenshot 1" loading="lazy"></button><button type="button"
-                onclick="viewPhoto(this)"><img src="images/photo2.png" alt="Server screenshot 2"
-                    loading="lazy"></button><button type="button" onclick="viewPhoto(this)"><img src="images/photo3.png"
+                onclick="viewPhoto(this)"><img src="/images/photo2.png" alt="Server screenshot 2"
+                    loading="lazy"></button><button type="button" onclick="viewPhoto(this)"><img src="/images/photo3.png"
                     alt="Server screenshot 3" loading="lazy"></button><button type="button"
-                onclick="viewPhoto(this)"><img src="images/photo4.png" alt="Server screenshot 4"
-                    loading="lazy"></button><button type="button" onclick="viewPhoto(this)"><img src="images/photo5.png"
+                onclick="viewPhoto(this)"><img src="/images/photo4.png" alt="Server screenshot 4"
+                    loading="lazy"></button><button type="button" onclick="viewPhoto(this)"><img src="/images/photo5.png"
                     alt="Server screenshot 5" loading="lazy"></button><button type="button"
-                onclick="viewPhoto(this)"><img src="images/photo6.png" alt="Server screenshot 6"
-                    loading="lazy"></button><button type="button" onclick="viewPhoto(this)"><img src="images/photo7.png"
+                onclick="viewPhoto(this)"><img src="/images/photo6.png" alt="Server screenshot 6"
+                    loading="lazy"></button><button type="button" onclick="viewPhoto(this)"><img src="/images/photo7.png"
                     alt="Server screenshot 7" loading="lazy"></button><button type="button"
-                onclick="viewPhoto(this)"><img src="images/photo8.png" alt="Server screenshot 8"
-                    loading="lazy"></button><button type="button" onclick="viewPhoto(this)"><img src="images/photo9.png"
+                onclick="viewPhoto(this)"><img src="/images/photo8.png" alt="Server screenshot 8"
+                    loading="lazy"></button><button type="button" onclick="viewPhoto(this)"><img src="/images/photo9.png"
                     alt="Server screenshot 9" loading="lazy"></button><button type="button"
-                onclick="viewPhoto(this)"><img src="images/photo10.png" alt="Server screenshot 10"
+                onclick="viewPhoto(this)"><img src="/images/photo10.png" alt="Server screenshot 10"
                     loading="lazy"></button><button type="button" onclick="viewPhoto(this)"><img
-                    src="images/photo11.png" alt="Server screenshot 11" loading="lazy"></button><button type="button"
-                onclick="viewPhoto(this)"><img src="images/photo12.png" alt="Server screenshot 12"
+                    src="/images/photo11.png" alt="Server screenshot 11" loading="lazy"></button><button type="button"
+                onclick="viewPhoto(this)"><img src="/images/photo12.png" alt="Server screenshot 12"
                     loading="lazy"></button><button type="button" onclick="viewPhoto(this)"><img
-                    src="images/photo13.png" alt="Server screenshot 13" loading="lazy"></button><button type="button"
-                onclick="viewPhoto(this)"><img src="images/photo14.png" alt="Server screenshot 14"
+                    src="/images/photo13.png" alt="Server screenshot 13" loading="lazy"></button><button type="button"
+                onclick="viewPhoto(this)"><img src="/images/photo14.png" alt="Server screenshot 14"
                     loading="lazy"></button><button type="button" onclick="viewPhoto(this)"><img
-                    src="images/photo15.png" alt="Server screenshot 15" loading="lazy"></button><button type="button"
-                onclick="viewPhoto(this)"><img src="images/photo16.png" alt="Server screenshot 16"
+                    src="/images/photo15.png" alt="Server screenshot 15" loading="lazy"></button><button type="button"
+                onclick="viewPhoto(this)"><img src="/images/photo16.png" alt="Server screenshot 16"
                     loading="lazy"></button><button type="button" onclick="viewPhoto(this)"><img
-                    src="images/photo17.png" alt="Server screenshot 17" loading="lazy"></button><button type="button"
-                onclick="viewPhoto(this)"><img src="images/photo18.png" alt="Server screenshot 18"
+                    src="/images/photo17.png" alt="Server screenshot 17" loading="lazy"></button><button type="button"
+                onclick="viewPhoto(this)"><img src="/images/photo18.png" alt="Server screenshot 18"
                     loading="lazy"></button><button type="button" onclick="viewPhoto(this)"><img
-                    src="images/photo19.png" alt="Server screenshot 19" loading="lazy"></button><button type="button"
-                onclick="viewPhoto(this)"><img src="images/photo20.png" alt="Server screenshot 20"
+                    src="/images/photo19.png" alt="Server screenshot 19" loading="lazy"></button><button type="button"
+                onclick="viewPhoto(this)"><img src="/images/photo20.png" alt="Server screenshot 20"
                     loading="lazy"></button><button type="button"
-                onclick="viewPhoto(this)"><img src="images/photo21.png" alt="Server screenshot 21"
+                onclick="viewPhoto(this)"><img src="/images/photo21.png" alt="Server screenshot 21"
                     loading="lazy"></button></div>
 </dialog>
 <dialog id="viewer" class="photo-viewer" aria-label="Nuotraukų peržiūra">

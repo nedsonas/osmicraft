@@ -208,7 +208,7 @@ weapons.forEach((w, i) => {
         img.draggable = false;
         icon.hidden = true;
         img.onerror = () => { img.hidden = true; icon.hidden = false; };
-        img.src = 'images/weapons/' + v.image;
+        img.src = '/images/weapons/' + v.image;
         picture.append(img, icon);
         const identity = element('span', 'wc-identity'), name = element('strong', 'wc-name', v.name);
         name.style.color = v.color;

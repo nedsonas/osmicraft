@@ -15,7 +15,7 @@
             if (cat !== (selected === 'sell' ? 'materials' : selected)) continue;
             const card = document.createElement('article'); card.className = 'shop-item';
             const picture = document.createElement('div'); picture.className = 'shop-icon';
-            if (assets[id]) { const img = document.createElement('img'); img.src = 'images/shop/' + assets[id] + '.png'; img.alt = ''; picture.append(img); }
+            if (assets[id]) { const img = document.createElement('img'); img.src = '/images/shop/' + assets[id] + '.png'; img.alt = ''; picture.append(img); }
             else picture.textContent = icon || icons[id] || '◆';
             const title = document.createElement('strong'); title.textContent = name;
             const value = document.createElement('span'); value.className = 'shop-price';

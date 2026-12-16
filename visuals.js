@@ -12,7 +12,7 @@
         const loader = document.createElement("div");
         loader.className = "visual-loader";
         loader.setAttribute("aria-hidden", "true");
-        loader.innerHTML = '<img src="images/logo.png" alt="">';
+        loader.innerHTML = '<img src="/images/logo.png" alt="">';
         document.body.append(loader);
         setTimeout(() => loader.remove(), 1100);
     }

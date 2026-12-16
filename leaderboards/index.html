@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="lt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lyderių lentelė | OsmiCraft</title>
+    <link rel="icon" type="image/png" href="/images/web-logo.png?v=routes1">
+    <link rel="stylesheet" href="/style.css">
+    <script src="/player-profile.js?v=1" defer></script>
+    <script src="/leaderboards.js?v=7" defer></script>
+    <script src="/snow.js" defer></script>
+    <link rel="stylesheet" href="/visuals.css?v=7">
+    <script src="/visuals.js?v=routes1" defer></script>
+<style>
+#lb-guild { position:fixed; inset:0; margin:auto; width:min(520px,92vw); max-height:85dvh; overflow:auto; padding:24px; color:#f5efff; background:#211830; border:1px solid #8055b0; border-radius:14px; box-shadow:0 0 35px #8c3cff33; }
+#lb-guild::backdrop { background:#08050dc9; backdrop-filter:blur(8px); }
+#guild-members { list-style:none; padding:0; display:grid; gap:8px; }
+#guild-members li { display:flex; align-items:center; gap:12px; padding:10px; border-radius:8px; background:#30233f; }
+#guild-members img { width:40px; height:40px; image-rendering:pixelated; }
+#guild-members li span { margin-left:auto; color:#c5a1ef; font-size:13px; }
+#guild-close { margin-left:auto; }
+#lb-guild { box-sizing:border-box; max-width:92vw; overflow-x:hidden; }
+#guild-members { grid-template-columns:minmax(0,1fr); }
+#guild-members li { min-width:0; }
+#guild-members img { flex-shrink:0; }
+#guild-members strong { min-width:0; overflow-wrap:anywhere; }
+#guild-members li span { flex-shrink:0; }
+#guild-name { overflow-wrap:anywhere; }
+#guild-members li { padding:0; }
+#guild-members .guild-member-button { display:flex; align-items:center; gap:12px; width:100%; min-width:0; padding:10px; margin:0; border:1px solid transparent; border-radius:8px; background:transparent; color:inherit; font:inherit; text-align:left; cursor:pointer; }
+#guild-members .guild-member-button:hover, #guild-members .guild-member-button:focus-visible { background:#49345f; border-color:#a66ee0; }
+</style>
+    <link rel="stylesheet" href="/homepage.css?v=9">
+</head>
+
+<body class="clean-page leaderboard-page oc-site oc-subpage">
+    <header class="site-header oc-classic-header">
+        <nav class="oc-classic-nav" aria-label="Pagrindinė navigacija">
+            <div class="oc-classic-links">
+                <div class="oc-classic-side oc-classic-left">
+                <a href="/world/">Pasaulis</a>
+                <a href="/economy/">Ekonomija</a>
+                <a href="/items/">Daiktai</a>
+                </div>
+                <a class="oc-classic-home" href="/" aria-label="Pradžia">
+                    <img src="/images/small-logo.png" alt="" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+                    <span hidden>OC</span>
+                </a>
+                <div class="oc-classic-side oc-classic-right">
+                <a href="/events/">Eventai</a>
+                <a href="/features/">Funkcijos</a>
+                <a href="/leaderboards/" class="active" aria-current="page">Lyderių lentelė</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <section class="banner">
+            <div class="eyebrow">OsmiCraft / Statistika</div>
+            <h1>Lyderių lentelė</h1>
+            <p>Geriausi serverio žaidėjai</p>
+        </section>
+        <div class="lb-layout">
+            <aside class="lb-sidebar">
+                <h2>Kategorijos</h2>
+                <div class="lb-tabs" aria-label="Kategorijos">
+                    <button type="button" data-category="money" aria-pressed="true"><img class="lb-icon" src="/images/webimg/emerald.png" alt=""><span>Pinigai</span></button>
+                    <button type="button" data-category="networth" aria-pressed="false"><img class="lb-icon" src="/images/webimg/diamond.png" alt=""><span>Turto vertė</span></button>
+                    <button type="button" data-category="guilds" aria-pressed="false"><img class="lb-icon" src="/images/webimg/shield.png" alt=""><span>Bendruomenės</span></button>
+                    <button type="button" data-category="playtime" aria-pressed="false"><img class="lb-icon" src="/images/webimg/clock.png" alt=""><span>Laikas</span></button>
+                    <button type="button" data-category="deaths" aria-pressed="false"><img class="lb-icon" src="/images/webimg/skeleton.png" alt=""><span>Mirtys</span></button>
+                    <button type="button" data-category="mining" aria-pressed="false"><img class="lb-icon" src="/images/webimg/diamond_pickaxe.png" alt=""><span>Kasybos</span></button>
+                    <button type="button" data-category="woodcutting" aria-pressed="false"><img class="lb-icon" src="/images/webimg/diamond_axe.png" alt=""><span>Medžių Kirtimas</span></button>
+                    <button type="button" data-category="farming" aria-pressed="false"><img class="lb-icon" src="/images/webimg/wheat.png" alt=""><span>Ūkininkavimas</span></button>
+                    <button type="button" data-category="hunting" aria-pressed="false"><img class="lb-icon" src="/images/webimg/bow.png" alt=""><span>Medžioklė</span></button>
+
+                </div>
+            </aside>
+            <section class="lb-panel" aria-label="Žaidėjų reitingai">
+                <div class="lb-meta">
+                    <h2 id="lb-title">Top 10 • Pinigai</h2><span id="lb-updated" aria-live="polite"></span>
+                </div>
+                <label class="lb-search-label"><span id="lb-search-label">Žaidėjo paieška</span> <input id="lb-search" type="search" placeholder="Žaidėjo vardas..." autocomplete="off"></label><p id="lb-description">Daugiausiai pinigų turintys žaidėjai</p>
+                <div id="lb-podium" class="lb-podium" aria-label="Trys geriausi žaidėjai"></div>
+                <div class="lb-scroll" id="lb-rest" hidden>
+                    <table class="lb-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Vieta</th>
+                                <th scope="col" id="lb-identity">Žaidėjas</th>
+                                <th scope="col" id="lb-score">Pinigai</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lb-rows"></tbody>
+                    </table>
+                </div>
+                <p id="lb-status" role="status">Kraunama...</p>
+            </section>
+        </div>
+    <dialog id="lb-profile" aria-labelledby="profile-name">
+<div class="profile-header"><span class="eyebrow">ŽAIDĖJO PROFILIS</span><button id="profile-close" type="button" aria-label="Uždaryti">×</button></div>
+<div class="profile-identity"><img id="profile-skin" alt=""><div><h2 id="profile-name"></h2><p id="profile-rank"></p><p id="profile-presence"></p></div></div>
+<div id="profile-stats" class="profile-stats" aria-live="polite"></div>
+<p id="profile-note"></p>
+</dialog>
+<dialog id="lb-guild" aria-labelledby="guild-name">
+<div class="profile-header"><span class="eyebrow">BENDRUOMENĖ</span><button id="guild-close" type="button" aria-label="Uždaryti">×</button></div>
+<h2 id="guild-name"></h2><p id="guild-rank"></p>
+<p id="guild-note" role="status"></p><ul id="guild-members"></ul>
+</dialog>
+</main>
+    
+</body>
+
+</html>

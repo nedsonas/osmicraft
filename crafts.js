@@ -113,7 +113,7 @@ const craftRecipes = [
         const fallback = make('span', 'craft-fallback', name);
         fallback.hidden = true;
         img.onerror = () => { img.hidden = true; fallback.hidden = false; };
-        img.src = 'images/crafts/' + file;
+        img.src = '/images/crafts/' + file;
         wrap.append(img, fallback);
         return wrap;
     }

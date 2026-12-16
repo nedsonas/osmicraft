@@ -102,7 +102,7 @@ const LEVEL_UNLOCKS = [
                         const img = document.createElement("img");
                         img.alt = "";
                         img.onload = () => icon.replaceChildren(img);
-                        img.src = "images/" + image;
+                        img.src = "/images/" + image;
                     }
                     const label = make("span", `LVL ${i + 1}`);
                     label.className = "level-number";
@@ -121,7 +121,7 @@ const LEVEL_UNLOCKS = [
                 content.insertBefore(section, commands || null);
             }
             if (card.dataset.guide === "modifiers") renderModifiers(content);
-            if (card.dataset.guide === "tops") { const link = make("a", "Atidaryti lyderių lentelę →"); link.href = "leaderboards.html"; content.append(link); }
+            if (card.dataset.guide === "tops") { const link = make("a", "Atidaryti lyderių lentelę →"); link.href = "/leaderboards/"; content.append(link); }
             dialog.showModal(); content.scrollTop = 0;
         });
     }

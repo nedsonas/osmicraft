@@ -257,7 +257,7 @@ armor.forEach((w, i) => {
         img.draggable = false;
         icon.hidden = true;
         img.onerror = () => { img.hidden = true; icon.hidden = false; };
-        img.src = v.image === 'diamond_chestplate.png' ? 'images/webimg/diamond_chestplate.png' : 'images/webimg/' + v.image;
+        img.src = v.image === 'diamond_chestplate.png' ? '/images/webimg/diamond_chestplate.png' : '/images/webimg/' + v.image;
         picture.append(img, icon);
         const identity = element('span', 'wc-identity'), name = element('strong', 'wc-name', v.name);
         name.style.color = v.color;
