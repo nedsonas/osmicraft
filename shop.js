@@ -92,12 +92,12 @@
 
         const img = document.createElement('img');
         img.alt = '';
-        img.src = (useWebimg ? 'images/webimg/' : 'images/shop/') + asset + '.png';
+        img.src = (useWebimg ? '/images/webimg/' : '/images/shop/') + asset + '.png';
         img.onerror = () => {
             if (!rawBlocks[id]) { fallback(); return; }
             // Reuse the raw ore sprite if the dedicated PNG has not been uploaded yet.
             img.onerror = fallback;
-            img.src = 'images/shop/' + rawBlocks[id] + '.png';
+            img.src = '/images/shop/' + rawBlocks[id] + '.png';
         };
         picture.append(img);
     }
