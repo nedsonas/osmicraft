@@ -92,8 +92,14 @@
 
         const img = document.createElement('img');
         img.alt = '';
-        img.src = (useWebimg ? '/images/webimg/' : '/images/shop/') + asset + '.png';
+        img.src = (useWebimg ? '/images/webimg/' : (cat === 'drops' ? '/images/mobdrops/' : '/images/shop/')) + asset + '.png';
         img.onerror = () => {
+            if (cat === 'drops') {
+                // Older website versions stored mob drops alongside the shop icons.
+                img.onerror = fallback;
+                img.src = '/images/shop/' + asset + '.png';
+                return;
+            }
             if (!rawBlocks[id]) { fallback(); return; }
             // Reuse the raw ore sprite if the dedicated PNG has not been uploaded yet.
             img.onerror = fallback;
