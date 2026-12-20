@@ -5,13 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Lyderių lentelė | OsmiCraft</title>
-    <link rel="icon" type="image/png" href="/images/web-logo.png?v=routes1">
-    <link rel="stylesheet" href="/style.css">
-    <script src="/player-profile.js?v=1" defer></script>
-    <script src="/leaderboards.js?v=7" defer></script>
-    <script src="/snow.js" defer></script>
-    <link rel="stylesheet" href="/visuals.css?v=7">
-    <script src="/visuals.js?v=routes1" defer></script>
+    <link rel="icon" type="image/png" href="images/web-logo.png">
+    <link rel="stylesheet" href="style.css">
+    <script src="player-profile.js?v=2" defer></script>
+    <script src="leaderboards.js?v=8" defer></script>
+    <script src="snow.js" defer></script>
+    <link rel="stylesheet" href="visuals.css?v=7">
+    <script src="visuals.js?v=3" defer></script>
 <style>
 #lb-guild { position:fixed; inset:0; margin:auto; width:min(520px,92vw); max-height:85dvh; overflow:auto; padding:24px; color:#f5efff; background:#211830; border:1px solid #8055b0; border-radius:14px; box-shadow:0 0 35px #8c3cff33; }
 #lb-guild::backdrop { background:#08050dc9; backdrop-filter:blur(8px); }
@@ -31,7 +31,7 @@
 #guild-members .guild-member-button { display:flex; align-items:center; gap:12px; width:100%; min-width:0; padding:10px; margin:0; border:1px solid transparent; border-radius:8px; background:transparent; color:inherit; font:inherit; text-align:left; cursor:pointer; }
 #guild-members .guild-member-button:hover, #guild-members .guild-member-button:focus-visible { background:#49345f; border-color:#a66ee0; }
 </style>
-    <link rel="stylesheet" href="/homepage.css?v=9">
+    <link rel="stylesheet" href="homepage.css?v=9">
 </head>
 
 <body class="clean-page leaderboard-page oc-site oc-subpage">
@@ -39,18 +39,18 @@
         <nav class="oc-classic-nav" aria-label="Pagrindinė navigacija">
             <div class="oc-classic-links">
                 <div class="oc-classic-side oc-classic-left">
-                <a href="/world/">Pasaulis</a>
-                <a href="/economy/">Ekonomija</a>
-                <a href="/items/">Daiktai</a>
+                <a href="world.html">Pasaulis</a>
+                <a href="economy.html">Ekonomija</a>
+                <a href="items.html">Daiktai</a>
                 </div>
-                <a class="oc-classic-home" href="/" aria-label="Pradžia">
-                    <img src="/images/small-logo.png" alt="" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+                <a class="oc-classic-home" href="index.html" aria-label="Pradžia">
+                    <img src="images/small-logo.png" alt="" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
                     <span hidden>OC</span>
                 </a>
                 <div class="oc-classic-side oc-classic-right">
-                <a href="/events/">Eventai</a>
-                <a href="/features/">Funkcijos</a>
-                <a href="/leaderboards/" class="active" aria-current="page">Lyderių lentelė</a>
+                <a href="events.html">Eventai</a>
+                <a href="features.html">Funkcijos</a>
+                <a href="leaderboards.html" class="active" aria-current="page">Lyderių lentelė</a>
                 </div>
             </div>
         </nav>
@@ -65,15 +65,16 @@
             <aside class="lb-sidebar">
                 <h2>Kategorijos</h2>
                 <div class="lb-tabs" aria-label="Kategorijos">
-                    <button type="button" data-category="money" aria-pressed="true"><img class="lb-icon" src="/images/webimg/emerald.png" alt=""><span>Pinigai</span></button>
-                    <button type="button" data-category="networth" aria-pressed="false"><img class="lb-icon" src="/images/webimg/diamond.png" alt=""><span>Turto vertė</span></button>
-                    <button type="button" data-category="guilds" aria-pressed="false"><img class="lb-icon" src="/images/webimg/shield.png" alt=""><span>Bendruomenės</span></button>
-                    <button type="button" data-category="playtime" aria-pressed="false"><img class="lb-icon" src="/images/webimg/clock.png" alt=""><span>Laikas</span></button>
-                    <button type="button" data-category="deaths" aria-pressed="false"><img class="lb-icon" src="/images/webimg/skeleton.png" alt=""><span>Mirtys</span></button>
-                    <button type="button" data-category="mining" aria-pressed="false"><img class="lb-icon" src="/images/webimg/diamond_pickaxe.png" alt=""><span>Kasybos</span></button>
-                    <button type="button" data-category="woodcutting" aria-pressed="false"><img class="lb-icon" src="/images/webimg/diamond_axe.png" alt=""><span>Medžių Kirtimas</span></button>
-                    <button type="button" data-category="farming" aria-pressed="false"><img class="lb-icon" src="/images/webimg/wheat.png" alt=""><span>Ūkininkavimas</span></button>
-                    <button type="button" data-category="hunting" aria-pressed="false"><img class="lb-icon" src="/images/webimg/bow.png" alt=""><span>Medžioklė</span></button>
+                    <button type="button" data-category="money" aria-pressed="true"><img class="lb-icon" src="images/webimg/emerald.png" alt=""><span>Pinigai</span></button>
+                    <button type="button" data-category="networth" aria-pressed="false"><img class="lb-icon" src="images/webimg/diamond.png" alt=""><span>Turto vertė</span></button>
+                    <button type="button" data-category="guilds" aria-pressed="false"><img class="lb-icon" src="images/webimg/shield.png" alt=""><span>Bendruomenės</span></button>
+                    <button type="button" data-category="playtime" aria-pressed="false"><img class="lb-icon" src="images/webimg/clock.png" alt=""><span>Laikas</span></button>
+                    <button type="button" data-category="deaths" aria-pressed="false"><img class="lb-icon" src="images/webimg/skeleton.png" alt=""><span>Mirtys</span></button>
+                    <button type="button" data-category="mining" aria-pressed="false"><img class="lb-icon" src="images/webimg/diamond_pickaxe.png" alt=""><span>Kasybos</span></button>
+                    <button type="button" data-category="woodcutting" aria-pressed="false"><img class="lb-icon" src="images/webimg/diamond_axe.png" alt=""><span>Medžių Kirtimas</span></button>
+                    <button type="button" data-category="farming" aria-pressed="false"><img class="lb-icon" src="images/webimg/wheat.png" alt=""><span>Ūkininkavimas</span></button>
+                    <button type="button" data-category="hunting" aria-pressed="false"><img class="lb-icon" src="images/webimg/bow.png" alt=""><span>Medžioklė</span></button>
+                    <button type="button" data-category="fishing" aria-pressed="false"><img class="lb-icon" src="images/webimg/fishing_rod.png" alt=""><span>Žvejyba</span></button>
 
                 </div>
             </aside>
