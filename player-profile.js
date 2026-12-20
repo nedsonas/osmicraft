@@ -1,7 +1,7 @@
 (() => {
     const endpoint = "https://xshhxhziklvxkeropewc.supabase.co/rest/v1/leaderboards";
     const key = "sb_publishable_HaqsnH3XYuEh79MOw46dnw_4484MkX-";
-    const labels = {money:"Pinigai",networth:"Turto vertė",playtime:"Laikas",deaths:"Mirtys",mining:"Kasybos",woodcutting:"Medžių Kirtimas",farming:"Ūkininkavimas",hunting:"Medžioklė"};
+    const labels = {money:"Pinigai",networth:"Turto vertė",playtime:"Laikas",deaths:"Mirtys",mining:"Kasybos",woodcutting:"Medžių Kirtimas",farming:"Ūkininkavimas",hunting:"Medžioklė",fishing:"Žvejyba"};
     const number = new Intl.NumberFormat("lt-LT");
     const el = id => document.getElementById(id);
     const profile = el("lb-profile");

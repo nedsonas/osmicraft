@@ -1238,6 +1238,7 @@ a, button, [role="button"], input[type="submit"] {
     font-size: 16px;
     transition: color 0.2s ease;
 }
+
 .lb-tabs img.lb-icon {
     width: 24px;
     height: 24px;

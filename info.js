@@ -30,15 +30,15 @@ const GUIDE = {
     nature: ["Gamtos Kerštas", "Įprastai taikūs gyvūnai tampa pavojingi.", [["Kas pasikeičia", "Avys ir karvės gali atakuoti žaidėjus.", "Būk atsargus šalia gyvūnų."]]],
     rain: ["Rūgšties Lietus", "Lietus tampa pavojingas.", [["Kas pasikeičia", "Būnant lietuje galima patirti žalą.", "Ieškok pastogės ir palauk, kol įvykis pasibaigs."]]],
     gravity: ["Mėnulio Gravitacija", "Laikinai sumažėja gravitacija.", [["Kas pasikeičia", "Šuoliai ir kritimas skiriasi nuo įprastų.", "Būk atsargus keliaudamas aukštose vietose."]]],
-    levels: ["Lygiai", "Tobulink savo veikėją rinkdamas patirtį.", [["Progresija", "Didžiausias veikėjo lygis – 20.", "Kiekvienas levelis reikalaus daugiau xp."], ["Komandos", "/levels – atsirakinimų meniu."]]],
-    professions: ["Profesijos", "Tobulink savo veiklas.", [["Profesijų rūšys", "Kasyba – akmenys ir rūdos.", "Medžių kirtimas – mediena.", "Ūkininkavimas – žemės ūkio veikla.", "Medžioklė – gyvūnų ir monstrų medžioklė."], ["Komandos", "/professions – profesijų meniu.", "Profesijų reitingus gali peržiūrėti svetainės lyderių lentelėje."]]],
+    levels: ["Lygiai", "Tobulink savo veikėją rinkdamas patirtį.", [["Progresija", "Veikėjo lygis neribojamas. Paskutinis progresijos atrakinimas – 34 lygyje.", "Atrakinimai kas 2 lygius. XP reikalavimas didėja iki 6 000 XP vienam lygiui."], ["Komandos", "/levels – atsirakinimų meniu."]]],
+    professions: ["Profesijos", "Tobulink savo veiklas.", [["Profesijų rūšys", "Kasyba – akmenys ir rūdos.", "Medžių kirtimas – mediena.", "Ūkininkavimas – žemės ūkio veikla.", "Medžioklė – gyvūnų ir monstrų medžioklė.", "Žvejyba – žuvų, lobių ir kitų daiktų gaudymas meškere."], ["Profesijų lygiai", "Kiekviena profesija turi 50 lygių. Premijos kas 10 lygių.", "Kasyba: +2% kasimo greičio su kirtikliu, iki +10%.", "Medžių kirtimas: +2% kirtimo greičio su kirviu, iki +10%.", "Ūkininkavimas: +20% automatinio atsodinimo tikimybė, iki 100%. Atsodinimas sunaudoja sėklą.", "Medžioklė: +2% žalos prieš mobus, iki +10%. PvP žala nesikeičia.", "Žvejyba: 5% trumpesnis žuvies laukimo laikas kas 10 lygių, iki 25%. Laimikių tikimybės nesikeičia.", "Žvejyba: 5 XP už šiukšles, 10 XP už menkes ir lašišas, 15 XP už tropines žuvis ir pūsliažuves, 25 XP už lobius."], ["Komandos", "/professions – profesijų meniu.", "Profesijų reitingus gali peržiūrėti svetainės lyderių lentelėje."]]],
     profiles: ["Profiliai", "Peržiūrėk veikėjo statistiką.", [["Komandos", "/profile – tavo profilis.", "/profile <žaidėjas> – kito žaidėjo profilis."], ["Statistika", "Lygis, gyvybės, pinigai, mirtys, profesijos, turtas."]]],
     tops: ["Lyderių lentelės", "Palygink savo pasiekimus su kitais žaidėjais.", [["Kategorijos", "Pinigai, žaidimo laikas, mirtys, profesijos, turtas ir bendruomenės."], ["Komandos", "/tops – žaidimo reitingų meniu.", "Svetainėje spustelėk žaidėją, kad peržiūrėtum jo statistiką."]]],
     unlocks: ["Atrakinimai", "Papildomos galimybės, kurias galima atrakinti žaidime.", [["Namai", "Namų nustatymo galimybė atrakinama naudojant specialų parduotuvės daiktą.", "/sethome – nustatyk namų vietą, kai ši funkcija atrakinta."], ["Papildomos prekės", "Aktualius atrakinimus ir jų kainas peržiūrėk parduotuvės meniu."]]],
     tools: ["Įrankiai", "Įrankiai tobulėja juos naudojant.", [["Progresija", "Kirtikliai, kirviai ir kastuvai turi tobulinamas savybes, pavyzdžiui, kasimo greitį."], ["Modifikatoriai", "Kirtikliams gali būti taikomi specialūs modifikatoriai. Jų pasirinkimus tikrink žaidimo meniu."]]],
     armor: ["Šarvai", "Tobulink savo apsaugą žaisdamas.", [["Savybės", "Šarvai suteikia apsaugą ir gali turėti papildomų savybių.", "Antkrūtinis gali didinti gyvybes, kelnės – judėjimo greitį, batai – mažinti kritimo žalą."]]],
 };
-// EDIT: Level unlocks, in order from level 1 to 20.
+// Level 1, then even progression milestones from 2 through 34.
 const LEVEL_UNLOCKS = [
     ["⚔️", "Pradžia", "Pagrindinis išgyvenimas ir custom ginklų gamyba.", "webimg/diamond_sword.png"],
     ["⛏️", "Iron", "Geležies rūdos kasimas.", "shop/iron_ingot.png"],
@@ -52,14 +52,12 @@ const LEVEL_UNLOCKS = [
     ["🪨", "Ancient Debris", "Ancient Debris kasimas.", "webimg/ancientdebris.png"],
     ["🧪", "Brewing", "Brewing Stand naudojimas.", "webimg/brewing.png"],
     ["🔆", "Beacon", "Beacon pastatymas.", "webimg/beacon.png"],
-    ["🔑", "Trial Keys", "Trial Key ir Ominous Trial Key naudojimas.", "webimg/ominous.png"],
+    ["🔑", "Trial Keys", "Ominous Trial Key naudojimas.", "webimg/ominous.png"],
     ["🗿", "Totem", "Totem of Undying naudojimas.", "webimg/totem.png"],
     ["🐉", "End", "Prieiga prie End.", "webimg/end.png"],
     ["📦", "Shulker Box", "Shulker Box pastatymas ir atidarymas.", "webimg/shulker.png"],
     ["🪽", "Elytra", "Elytra naudojimas.", "webimg/elytra.png"],
     ["🟩", "Ender Chest", "Ender Chest naudojimas.", "webimg/enderchest.png"],
-    ["❔", "Free", "Nieko :)", ""],
-    ["🏆", "Max level", "Maximum level!", ""],
 ];
 
 (() => {
@@ -89,11 +87,12 @@ const LEVEL_UNLOCKS = [
                 detail.className = "level-detail";
                 detail.setAttribute("aria-live", "polite");
                 LEVEL_UNLOCKS.forEach(([emoji, name, description, image], i) => {
+                    const level = i === 0 ? 1 : i * 2;
                     const tile = document.createElement("button");
                     tile.type = "button";
-                    tile.className = "level-tile" + (i === 19 ? " level-max" : "");
+                    tile.className = "level-tile" + (level === 34 ? " level-max" : "");
                     tile.title = description;
-                    tile.setAttribute("aria-label", `Lygis ${i + 1}: ${description}`);
+                    tile.setAttribute("aria-label", `Lygis ${level}: ${description}`);
                     tile.setAttribute("aria-pressed", "false");
                     const icon = make("span", emoji);
                     icon.className = "level-icon";
@@ -102,12 +101,12 @@ const LEVEL_UNLOCKS = [
                         const img = document.createElement("img");
                         img.alt = "";
                         img.onload = () => icon.replaceChildren(img);
-                        img.src = "/images/" + image;
+                        img.src = "images/" + image;
                     }
-                    const label = make("span", `LVL ${i + 1}`);
+                    const label = make("span", `LVL ${level}`);
                     label.className = "level-number";
                     tile.append(label, icon, make("span", name));
-                    const show = () => { detail.textContent = `Lygis ${i + 1} – ${description}`; };
+                    const show = () => { detail.textContent = `Lygis ${level} – ${description}`; };
                     tile.addEventListener("mouseenter", show);
                     tile.addEventListener("focus", show);
                     tile.addEventListener("click", () => {
@@ -121,7 +120,7 @@ const LEVEL_UNLOCKS = [
                 content.insertBefore(section, commands || null);
             }
             if (card.dataset.guide === "modifiers") renderModifiers(content);
-            if (card.dataset.guide === "tops") { const link = make("a", "Atidaryti lyderių lentelę →"); link.href = "/leaderboards/"; content.append(link); }
+            if (card.dataset.guide === "tops") { const link = make("a", "Atidaryti lyderių lentelę →"); link.href = "leaderboards.html"; content.append(link); }
             dialog.showModal(); content.scrollTop = 0;
         });
     }
