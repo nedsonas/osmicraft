@@ -9,8 +9,8 @@ const craftRecipes = [
         image: 'fire_staff.png',
         recipe: [
             null, 'magma_cream', 'magma_block',
-            null, 'stick', 'magma_cream',
-            'stick', null, null
+            null, 'blaze rod', 'magma_cream',
+            'blaze rod', null, null
         ]
     },
     {
@@ -79,8 +79,8 @@ const craftRecipes = [
         image: 'frost_staff.png',
         recipe: [
             null, 'blue_ice', 'packed_ice',
-            null, 'stick', 'blue_ice',
-            'stick', null, null
+            null, 'breeze rod', 'blue_ice',
+            'breeze rod', null, null
         ],
         example: true
     }
