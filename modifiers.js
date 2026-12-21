@@ -323,7 +323,7 @@ function renderModifiers(content) {
     MODIFIER_CATALOGUE.forEach(([name, emoji, image], index) => {
         const button = make("button", ""); button.type = "button"; button.className = "level-tile";
         const icon = make("span", emoji); icon.className = "level-icon"; icon.setAttribute("aria-hidden", "true");
-        const img = document.createElement("img"); img.alt = ""; img.onload = () => icon.replaceChildren(img); img.src = "images/webimg/" + image;
+        const img = document.createElement("img"); img.alt = ""; img.onload = () => icon.replaceChildren(img); img.src = "/images/webimg/" + image;
         button.append(icon, make("span", name)); button.addEventListener("click", () => show(index)); grid.append(button);
     });
     section.append(grid, heading, list); content.append(section); show(0);
