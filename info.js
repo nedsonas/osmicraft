@@ -12,7 +12,8 @@ const GUIDE = {
             "/bendruomenesettings - atidaro bendruomenės nustatymus.",
             "/bendruomenekick <žaidėjas> - išmesti žmogų iš bendruomenės.",
             "/bendruomenetransfer <žaidėjas> - perduoda bendruomenės nuosavybę kitam žaidėjui.",
-            "/bendruomenes - parodo top bendruomenes."
+            "/bendruomenes - parodo top bendruomenes.",
+            "/bendruoemenechat <tekstas> - bendruomenės chat. (/bc)
             // Add more command descriptions as comma-separated strings.
         ]
     ]],
