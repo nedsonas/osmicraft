@@ -102,7 +102,7 @@ const LEVEL_UNLOCKS = [
                         const img = document.createElement("img");
                         img.alt = "";
                         img.onload = () => icon.replaceChildren(img);
-                        img.src = "images/" + image;
+                        img.src = "/images/" + image;
                     }
                     const label = make("span", `LVL ${level}`);
                     label.className = "level-number";
