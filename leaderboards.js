@@ -9,15 +9,8 @@ const descriptions = {guilds:"Didžiausią bendrą turto vertę turinčios bendr
 const guildColors = {0:"#000000",1:"#0000aa",2:"#00aa00",3:"#00aaaa",4:"#aa0000",5:"#aa00aa",6:"#ffaa00",7:"#aaaaaa",8:"#555555",9:"#5555ff",a:"#55ff55",b:"#55ffff",c:"#ff5555",d:"#ff55ff",e:"#ffff55",f:"#ffffff"};
 function guildName(el, player) {
     const match = /^&([0-9a-f])(.+)$/i.exec(player.player_name);
-    el.textContent = match ? match[2] : player.player_name;
+    el.textContent = (match ? match[2] : player.player_name).replace(/\s*\(\d+\s*\/\s*\d+\)\s*$/, "");
     if (match) el.style.color = guildColors[match[1].toLowerCase()];
-}
-function guildIcon() {
-    const el = document.createElement("span");
-    el.textContent = "🛡";
-    el.setAttribute("aria-hidden", "true");
-    el.style.fontSize = "2em";
-    return el;
 }
 function renderPodium(data, cat) {
     podium.replaceChildren();
@@ -28,7 +21,7 @@ function renderPodium(data, cat) {
         card.className = "lb-place place-" + rank;
         const badge = document.createElement("div");
         badge.className = "lb-rank";
-        badge.textContent = (rank === 1 ? "♛ " : "") + "#" + rank;
+        badge.textContent = "#" + rank;
         const head = document.createElement("img");
         head.alt = "";
         head.referrerPolicy = "no-referrer";
@@ -42,7 +35,9 @@ function renderPodium(data, cat) {
         score.className = "lb-podium-score";
         score.textContent = player ? formatScore(player.score, cat) : "—";
         if (player && cat === "guilds") guildName(name, player);
-        card.append(badge, cat === "guilds" ? guildIcon() : head, name, score);
+        card.append(badge);
+        if (cat !== "guilds") card.append(head);
+        card.append(name, score);
         if (!player) card.classList.add("lb-empty");
         podium.append(card);
     }
@@ -109,7 +104,8 @@ function renderCurrent() {
             head.onerror=()=>head.remove();
             const name=document.createElement("span"); name.textContent=player.player_name;
             if (cat === "guilds") guildName(name, player);
-            wrap.append(cat === "guilds" ? guildIcon() : head,name); cell.append(wrap);
+            if (cat !== "guilds") wrap.append(head);
+            wrap.append(name); cell.append(wrap);
             tr.insertCell().textContent=formatScore(player.score,cat);
             rows.append(tr);
         });
@@ -135,7 +131,6 @@ async function openGuild(guild, rank) {
     const name = document.getElementById("guild-name");
     name.style.color = "";
     guildName(name, guild);
-    name.textContent = name.textContent.replace(/\s*\(\d+\/10\)$/, "");
     document.getElementById("guild-rank").textContent = "#" + rank + " • " + formatScore(guild.score, "guilds");
     const list = document.getElementById("guild-members");
     const note = document.getElementById("guild-note");
