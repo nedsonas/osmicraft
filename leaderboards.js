@@ -12,6 +12,24 @@ function guildName(el, player) {
     el.textContent = (match ? match[2] : player.player_name).replace(/\s*\(\d+\s*\/\s*\d+\)\s*$/, "");
     if (match) el.style.color = guildColors[match[1].toLowerCase()];
 }
+// Player names resolve correctly even when an exported UUID does not.
+function loadLeaderboardSkin(img, player, kind, size, fallbackSize = size) {
+    const name = String(player.player_name ?? "").trim();
+    const uuid = String(player.player_uuid ?? "").trim();
+    const ids = [...new Set([/^[A-Za-z0-9_]{1,16}$/.test(name) ? name : "", uuid].filter(Boolean))];
+    const url = (view, id, pixels) => "https://mc-heads.net/" + view + "/" + encodeURIComponent(id) + "/" + pixels;
+    const sources = ids.map(id => url(kind, id, size));
+    if (kind === "body") sources.push(...ids.map(id => url("avatar", id, fallbackSize)));
+
+    let attempt = 0;
+    img.onerror = () => {
+        if (++attempt < sources.length) img.src = sources[attempt];
+        else { img.onerror = null; img.hidden = true; }
+    };
+    if (sources.length) img.src = sources[0];
+    else img.hidden = true;
+}
+
 function renderPodium(data, cat) {
     podium.replaceChildren();
     for (const rank of [2, 1, 3]) {
@@ -26,8 +44,7 @@ function renderPodium(data, cat) {
         head.alt = "";
         head.referrerPolicy = "no-referrer";
         if (player && cat !== "guilds") {
-            head.src = "https://mc-heads.net/body/" + encodeURIComponent(player.player_uuid) + "/150";
-            head.onerror = () => { head.onerror = null; head.src = "https://mc-heads.net/avatar/" + encodeURIComponent(player.player_uuid) + "/100"; };
+            loadLeaderboardSkin(head, player, "body", 150, 100);
         } else { head.style.visibility = "hidden"; }
         const name = document.createElement("strong");
         name.textContent = player ? player.player_name : "Laisva vieta";
@@ -100,8 +117,7 @@ function renderCurrent() {
             wrap.className="lb-player"; wrap.type="button"; wrap.addEventListener("click",()=>cat === "guilds" ? openGuild(player,i+4) : openProfile(player,i+4,cat));
             const head=document.createElement("img");
             head.alt=""; head.loading="lazy"; head.referrerPolicy="no-referrer";
-            if (cat !== "guilds") head.src="https://mc-heads.net/avatar/"+encodeURIComponent(player.player_uuid)+"/40";
-            head.onerror=()=>head.remove();
+            if (cat !== "guilds") loadLeaderboardSkin(head, player, "avatar", 40);
             const name=document.createElement("span"); name.textContent=player.player_name;
             if (cat === "guilds") guildName(name, player);
             if (cat !== "guilds") wrap.append(head);
