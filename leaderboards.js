@@ -12,14 +12,16 @@ function guildName(el, player) {
     el.textContent = (match ? match[2] : player.player_name).replace(/\s*\(\d+\s*\/\s*\d+\)\s*$/, "");
     if (match) el.style.color = guildColors[match[1].toLowerCase()];
 }
-// Player names resolve correctly even when an exported UUID does not.
+// Crafty resolves current Minecraft skins; MCHeads remains a network-error fallback.
 function loadLeaderboardSkin(img, player, kind, size, fallbackSize = size) {
     const name = String(player.player_name ?? "").trim();
     const uuid = String(player.player_uuid ?? "").trim();
     const ids = [...new Set([/^[A-Za-z0-9_]{1,16}$/.test(name) ? name : "", uuid].filter(Boolean))];
-    const url = (view, id, pixels) => "https://mc-heads.net/" + view + "/" + encodeURIComponent(id) + "/" + pixels;
-    const sources = ids.map(id => url(kind, id, size));
-    if (kind === "body") sources.push(...ids.map(id => url("avatar", id, fallbackSize)));
+    const crafty = (view, id, pixels) => "https://render.crafty.gg/" +
+        (view === "body" ? "3d/full/" + encodeURIComponent(id) : "2d/head/" + encodeURIComponent(id) + "?size=" + pixels);
+    const mcHeads = (view, id, pixels) => "https://mc-heads.net/" + view + "/" + encodeURIComponent(id) + "/" + pixels;
+    const sources = [...ids.map(id => crafty(kind, id, size)), ...ids.map(id => mcHeads(kind, id, size))];
+    if (kind === "body") sources.push(...ids.map(id => crafty("avatar", id, fallbackSize)), ...ids.map(id => mcHeads("avatar", id, fallbackSize)));
 
     let attempt = 0;
     img.onerror = () => {
@@ -169,11 +171,7 @@ async function openGuild(guild, rank) {
             button.type = "button";
             button.className = "guild-member-button";
             head.alt=""; head.referrerPolicy="no-referrer";
-            // Names also work when the server uses offline-mode UUIDs.
-            const sources = ["https://mc-heads.net/avatar/"+encodeURIComponent(playerName)+"/40", "https://minotar.net/avatar/"+encodeURIComponent(playerName)+"/40", "https://mc-heads.net/avatar/"+encodeURIComponent(uuid)+"/40"];
-            let attempt = 0;
-            head.onerror = () => { if (++attempt < sources.length) head.src = sources[attempt]; else { head.onerror = null; head.hidden = true; } };
-            head.src = sources[0];
+            loadLeaderboardSkin(head, {player_name:playerName, player_uuid:uuid}, "avatar", 40);
             label.textContent=playerName; role.textContent=member.role;
             button.addEventListener("click", () => openProfile({player_uuid:uuid,player_name:playerName}, null, null));
             button.append(head,label,role); item.append(button); list.append(item);
